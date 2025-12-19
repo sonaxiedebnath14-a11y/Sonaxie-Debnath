@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Raja 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      max-width: 420px;
+      width: 90%;
+    }
+
+    h1, h2 {
+      margin-bottom: 20px;
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+
+    .time {
+      background: #ff8fab;
+      padding: 12px;
+      border-radius: 14px;
+      width: 70px;
+      color: white;
+      font-weight: bold;
+    }
+
+    button, input {
+      padding: 12px 22px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    input {
+      width: 80%;
+      border: 2px solid #ff4d6d;
+      outline: none;
+      text-align: center;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 18px;
+      margin-top: 15px;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box" id="app">
+  <h1>🎂 Countdown for Raja 🎂</h1>
+  <div class="timer">
+    <div class="time"><span id="days">0</span>d</div>
+    <div class="time"><span id="hours">0</span>h</div>
+    <div class="time"><span id="minutes">0</span>m</div>
+    <div class="time"><span id="seconds">0</span>s</div>
+  </div>
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+  const app = document.getElementById("app");
+  const music = document.getElementById("music");
+
+  const PASSWORD = "Fuggu";
+  const birthdayDate = new Date("2025-12-19T00:00:00").getTime();
+
+  // Step 1: 3 photos | Step 2: 2 photos | Step 3: 2 photos
+  const surprises = [
+    ["img1.jpg", "img2.jpg", "img3.jpg"],
+    ["img4.jpg", "img5.jpg"],
+    ["img6.jpg", "img7.jpg"]
+  ];
+
+  let step = 0;
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = birthdayDate - now;
+
+    if (distance <= 0) {
+      showPassword();
+      return;
+    }
+
+    document.getElementById("days").innerText =
+      Math.floor(distance / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").innerText =
+      Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    document.getElementById("minutes").innerText =
+      Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    document.getElementById("seconds").innerText =
+      Math.floor((distance % (1000 * 60)) / 1000);
+  }
+
+  setInterval(updateCountdown, 1000);
+
+  function showPassword() {
+    app.innerHTML = `
+      <h2>🔐 Hi Raja</h2>
+      <p>Only one word can unlock this 😉</p>
+      <input type="password" id="pass" placeholder="Hint: our thing 💕" />
+      <br/>
+      <button onclick="checkPassword()">Unlock</button>
+    `;
+  }
+
+  function checkPassword() {
+    const val = document.getElementById("pass").value;
+    if (val === PASSWORD) {
+      music.play();
+      showSurprise();
+    } else {
+      alert("Nope 😌 try again");
+    }
+  }
+
+  function showSurprise() {
+    if (step >= surprises.length) {
+      showLetter();
+      return;
+    }
+
+    app.innerHTML = `
+      <h2>Do you want to see a surprise? 💖</h2>
+      <button onclick="revealPhotos()">YES</button>
+    `;
+  }
+
+  function revealPhotos() {
+    createConfetti();
+    app.innerHTML = `<h2>✨ Surprise ✨</h2>`;
+
+    surprises[step].forEach((img, i) => {
+      setTimeout(() => {
+        const image = document.createElement("img");
+        image.src = img;
+        app.appendChild(image);
+      }, i * 1200);
+    });
+
+    step++;
+
+    setTimeout(() => {
+      const btn = document.createElement("button");
+      btn.innerText = "Another surprise? 😳💕";
+      btn.onclick = showSurprise;
+      app.appendChild(btn);
+    }, 1500 * 3);
+  }
+
+  function showLetter() {
+    app.innerHTML = `
+      <h2>💌 Raja, listen 💌</h2>
+      <p>
+        Loving you is my favourite kind of madness.
+        You are my chaos, my calm, my comfort, and my biggest flex.
+        With you, even ordinary days feel special.
+        <br><br>
+        Thank you for choosing me, annoying me, loving me,
+        and being *my* Raja.
+        <br><br>
+        Happy Birthday, Fuggu 🥹💖  
+        Forever yours,  
+        <b>Sonaxie</b>
+      </p>
+    `;
+  }
+
+  function createConfetti() {
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+      c.style.animationDuration = 2 + Math.random() * 3 + "s";
+      document.body.appendChild(c);
+
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+</script>
+
+</body>
+</html>
